@@ -189,7 +189,13 @@ Beatriz Gazola Búrigo Mattos
 Gabriele de Oliveira Barbosa
 Carina Pego
 Bruno de Castro Coutinho
-Thandara Viana</textarea>
+Thandara Viana
+Ana Beatriz Martins Baena
+Andrei Leonardo Freitas de oliveira
+Domingos Bernardo Guajajara Junior
+Marcelo Almeida Tabosa
+Suelen Cristalino Bonfim
+Emerson da Silva Damião</textarea>
     </div>
     <div id="rangeBox" class="range" hidden>
       <label for="from">De <input id="from" type="number" inputmode="numeric" min="0" value="1"></label>
@@ -220,7 +226,12 @@ Thandara Viana</textarea>
     try{
       var s = JSON.parse(localStorage.getItem(KEY) || 'null');
       if(!s) return;
-      if(s.list) $('list').value = s.list;
+      if(s.list){
+        var def=$('list').value.split(/\r?\n/), have={};
+        s.list.split(/\r?\n/).forEach(function(l){ have[l.trim().replace(/\s+/g,' ').toLocaleLowerCase('pt-BR')]=1; });
+        var extra=def.filter(function(l){ var t=l.trim(); return t && !have[t.replace(/\s+/g,' ').toLocaleLowerCase('pt-BR')]; });
+        $('list').value = s.list.replace(/\s+$/,'') + (extra.length ? '\n'+extra.join('\n') : '');
+      }
       if(s.from!=null) $('from').value = s.from;
       if(s.to!=null) $('to').value = s.to;
       if(s.mode) state.mode = s.mode;
