@@ -310,6 +310,14 @@ footer p{margin:0 0 4px}footer a{color:inherit}
 .maps .more:hover{background:#A51A24}
 .acc .body li{margin:0 0 4px}
 .todo{display:inline-block;font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);background:var(--gold-soft);border-radius:4px;padding:2px 8px;vertical-align:middle}
+.sorteio-top{display:flex;align-items:center;gap:14px;background:#C4202B;color:#fff;text-decoration:none;border-radius:10px;padding:16px 18px;box-shadow:0 6px 18px rgba(196,32,43,.3)}
+.sorteio-top:hover{background:#A51A24}
+.sorteio-top .st-ico{font-size:34px;line-height:1}
+.sorteio-top .st-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.sorteio-top .st-lbl{font-family:var(--display);font-weight:600;font-size:13.5px;letter-spacing:.14em;text-transform:uppercase;color:#FFD7DA}
+.sorteio-top b{font-family:var(--display);font-weight:700;font-size:26px;line-height:1.05;text-transform:uppercase}
+.sorteio-top .st-sub{font-family:var(--body);font-weight:500;font-size:15px;letter-spacing:0;text-transform:none;color:#FFE9EA}
+.sorteio-top .st-go{color:#fff;font-family:var(--display);font-weight:700;font-size:28px}
 </style>
 </head>
 <body>
@@ -324,6 +332,12 @@ footer p{margin:0 0 4px}footer a{color:inherit}
   </div>
   <div class="rail" aria-hidden="true"></div>
 </header>
+
+<a class="sorteio-top" href="sorteio/">
+  <span class="st-ico" aria-hidden="true">🎁</span>
+  <span class="st-txt"><span class="st-lbl">Hoje, 12h20 · Encerramento</span><b>Sorteio de 3 cursos da SBC</b><span class="st-sub">Toque aqui e cadastre-se para concorrer</span></span>
+  <span class="st-go" aria-hidden="true">→</span>
+</a>
 
 <div class="now" id="agora" aria-live="polite">
   <span class="lbl" id="now-lbl">Bem-vindo ao CRC 2026</span>
