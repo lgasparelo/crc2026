@@ -76,6 +76,9 @@ textarea{font:inherit;width:100%;min-height:170px;border:1px solid var(--line);b
 .hint{color:var(--muted);font-size:.93rem;margin:0}
 .absent{color:var(--muted);font-size:.93rem;margin:0}
 [hidden]{display:none!important}
+.logos{display:flex;align-items:center;justify-content:center;gap:clamp(16px,5vw,40px);background:#fff;border-radius:14px;padding:14px 20px}
+.logos img{display:block;width:auto;height:auto;max-height:clamp(64px,13vw,120px);max-width:44%}
+.logos i{width:2px;align-self:stretch;background:#D3DAE3}
 </style>
 </head>
 <body>
@@ -87,6 +90,12 @@ textarea{font:inherit;width:100%;min-height:170px;border:1px solid var(--line);b
     </div>
     <button id="fs" type="button">Tela cheia</button>
   </header>
+
+  <div class="logos">
+    <img src="../assets/logo-congresso.png" alt="XI Congresso Rondoniense de Cardiologia">
+    <i aria-hidden="true"></i>
+    <img src="../assets/soceron.png" alt="SOCERON, Sociedade Rondoniense de Cardiologia">
+  </div>
 
   <section class="stage" aria-live="polite">
     <div class="label" id="stageLabel">1º sorteio</div>
