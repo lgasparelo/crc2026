@@ -162,8 +162,7 @@ var DAYS=[
   ["11:30","Encerramento do simpósio e sorteio de brindes",""]],
   mod:"Alexandre Otelo (RO)"},
  {r:"A",k:"sp",sp:"Boston Scientific",also:["MP1","MP2"],s:"11:40",e:"12:20",t:"Além da angiografia: como a imagem intravascular e o preparo do cálcio mudaram a angioplastia coronária",note:"Dr. Bruno de Castro Coutinho (RN)"},
- {r:"A",k:"cer",s:"12:20",e:"12:30",t:"Encerramento do congresso"},
- {r:"A",k:"cer",s:"12:30",e:"13:30",t:"Assembleia Geral da SOCERON",note:"Associados da SOCERON"}
+ {r:"A",k:"cer",s:"12:20",e:"12:30",t:"Encerramento do congresso"}
 ]}
 ];
 /* ====== fim da grade ====== */
