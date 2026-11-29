@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sorteio de encerramento · Congresso Rondoniense de Cardiologia</title>
+<meta name="description" content="Cadastre-se para o sorteio de 3 cursos online da SBC no encerramento do XI Congresso Rondoniense de Cardiologia.">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#0E2238">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{
+  --paper:#F2F4F7; --surface:#FFFFFF; --surface-2:#E8ECF2;
+  --ink:#0E2238; --ink-2:#3D4E61; --muted:#66758A; --line:#D3DAE3;
+  --red:#C4202B; --blue:#1B5A9E; --blue-soft:#E3EDF8;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Barlow","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#0A121C;--surface:#121D2A;--surface-2:#1A2838;--ink:#E8EEF5;--ink-2:#B8C4D2;--muted:#8696A8;--line:#283646;--blue:#7FB2EA;--blue-soft:#13263B;color-scheme:dark}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 48px;display:flex;flex-direction:column;gap:22px}
+header.top{background:#0E2238;color:#fff;margin:0 -16px;padding:20px 20px 0}
+.back{display:inline-block;color:#9FB6CF;text-decoration:none;font-size:14.5px;font-weight:500}
+.back:hover{color:#fff}
+.logos{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:clamp(16px,5vw,32px);background:#fff;border-radius:14px;padding:18px 20px 26px;margin-top:16px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.logos::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:linear-gradient(90deg,#1B5A9E,#0E2238 55%,#C4202B)}
+.logos img{display:block;height:auto;width:auto;mix-blend-mode:multiply}
+.logos .soc{max-height:64px;max-width:62%}
+.logos .sbc{max-height:78px;max-width:24%}
+.logos i{width:2px;align-self:stretch;background:#D3DAE3}
+.eyebrow{font-family:var(--display);font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#9FB6CF;margin-top:14px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,10vw,52px);line-height:1;margin:8px 0 0;text-transform:uppercase}
+h1 span{color:#FF7C84}
+.lead{margin:14px 0 0;font-size:15.5px;color:#D5DFEA;max-width:52ch}
+.rail{height:14px;margin:22px -20px 0;background:
+  repeating-linear-gradient(90deg,transparent 0 10px,rgba(255,255,255,.28) 10px 14px),
+  linear-gradient(#0000 3px,rgba(255,255,255,.55) 3px 5px,#0000 5px 9px,rgba(255,255,255,.55) 9px 11px,#0000 11px)}
+
+.cta{background:var(--surface);border:2px solid var(--red);border-radius:10px;padding:20px 16px;display:flex;flex-direction:column;gap:12px;text-align:center}
+.cta p{margin:0;color:var(--ink-2);font-size:15.5px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:.05em;text-transform:uppercase;padding:18px 16px;border-radius:8px;border:0;cursor:pointer;text-decoration:none;background:var(--red);color:#fff}
+.btn:hover{background:#A51A24}
+.url{font-size:14px;color:var(--muted);word-break:break-all}
+.url a{color:inherit}
+
+.why{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px}
+.why h2{font-family:var(--display);font-weight:700;font-size:22px;text-transform:uppercase;letter-spacing:.03em;margin:0 0 4px}
+.why ul{list-style:none;margin:0;padding:0}
+.why li{padding:14px 0;border-top:1px solid var(--line)}
+.why li:first-child{border-top:0}
+.why b{display:block;font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:.02em;color:var(--ink)}
+.why span{display:block;color:var(--ink-2);font-size:15.5px;margin-top:2px}
+.tip{background:var(--blue-soft);border-radius:8px;padding:14px 16px;font-size:15px;color:var(--ink-2)}
+.tip b{color:var(--ink)}
+footer{font-size:13.5px;color:var(--muted);text-align:center;padding-top:8px}
+.when{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.when div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 10px;text-align:center;min-width:0}
+.when b{display:block;font-family:var(--display);font-weight:700;font-size:26px;line-height:1.05;color:var(--ink)}
+.when span{display:block;font-size:13.5px;color:var(--muted);margin-top:4px}
+.why ol{list-style:none;margin:0;padding:0;counter-reset:s}
+.why ol li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:0 10px;align-items:start}
+.why ol li::before{content:counter(s);grid-row:span 2;font-family:var(--display);font-weight:700;font-size:20px;width:34px;height:34px;border-radius:50%;background:var(--blue-soft);color:var(--blue);display:flex;align-items:center;justify-content:center}
+.why ol li b,.why ol li span{grid-column:2}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <a class="back" href="../">← Voltar ao site do congresso</a>
+  <div class="logos">
+    <img class="soc" src="../assets/soceron.png" alt="SOCERON, Sociedade de Cardiologia de Rondônia, filiada à SBC" width="1200" height="298">
+    <i aria-hidden="true"></i>
+    <img class="sbc" src="../assets/sbc-selo.webp" alt="Sociedade Brasileira de Cardiologia" width="241" height="251">
+  </div>
+  <div class="eyebrow">XI Congresso Rondoniense de Cardiologia</div>
+  <h1>Sorteio de <span>encerramento</span></h1>
+  <p class="lead">A Sociedade Brasileira de Cardiologia liberou <b>3 cursos online</b> para sortearmos entre os congressistas. Cadastre-se e participe.</p>
+  <div class="rail" aria-hidden="true"></div>
+</header>
+
+<section class="when" aria-label="Resumo do sorteio">
+  <div><b>3</b><span>cursos online da SBC</span></div>
+  <div><b>12h20</b><span>domingo, 29/11</span></div>
+  <div><b>Ao vivo</b><span>no Auditório Principal</span></div>
+</section>
+
+<section class="cta" aria-label="Cadastro no sorteio">
+  <a class="btn" id="cadastro" href="https://docs.google.com/forms/d/1I_RKMhgO8trtJErF-7HFzdJQxcaXloZE8dvb5NpTAgo/viewform" target="_blank" rel="noopener">Quero participar →</a>
+  <p>Leva menos de um minuto: nome completo e telefone.</p>
+</section>
+
+<section class="why">
+  <h2>Como funciona</h2>
+  <ol>
+    <li><b>Faça seu cadastro</b><span>Toque em "Quero participar" e preencha seu nome completo, igual ao do crachá. Um cadastro por pessoa.</span></li>
+    <li><b>Venha ao encerramento</b><span>O sorteio acontece ao vivo no Auditório Principal, no encerramento do congresso, domingo às 12h20.</span></li>
+    <li><b>Esteja presente</b><span>São três sorteios, um para cada curso. Se o sorteado não estiver na sala, sorteamos outro nome.</span></li>
+  </ol>
+</section>
+
+<p class="tip"><b>Quem pode participar:</b> todos os inscritos no XI Congresso Rondoniense de Cardiologia. Dúvidas? Fale com a secretaria no <a href="https://wa.me/5569992022215" target="_blank" rel="noopener">WhatsApp (69) 99202-2215</a>.</p>
+
+<footer>SOCERON, Sociedade Rondoniense de Cardiologia · filiada à SBC.</footer>
+</div>
+<script data-goatcounter="https://crc2026.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
