@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sorteio de encerramento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: palco do sorteio em cima (nome grande, legível no projetor), três prêmios em linha, lista de participantes embaixo. */
+:root{
+  --bg:#f3f5f9; --surface:#ffffff; --ink:#12213a; --muted:#5b6880; --line:#d5dbe6;
+  --accent:#b3202e; --accent-ink:#ffffff; --stage:#0f2447; --stage-ink:#ffffff; --ok:#1c7a4a;
+  --display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --body:"Source Sans 3","Segoe UI",Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b1322; --surface:#141f33; --ink:#e9eef7; --muted:#9aa8bf; --line:#2a3852;
+    --accent:#e0495a; --accent-ink:#ffffff; --stage:#091a36; --stage-ink:#ffffff; --ok:#4cc38a;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b1322; --surface:#141f33; --ink:#e9eef7; --muted:#9aa8bf; --line:#2a3852;
+  --accent:#e0495a; --accent-ink:#ffffff; --stage:#091a36; --stage-ink:#ffffff; --ok:#4cc38a;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.45}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 48px;display:flex;flex-direction:column;gap:18px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(1.4rem,4vw,2rem);margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:0}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 14px;font-weight:600}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-family:var(--display);font-weight:700;font-size:1.15rem;padding:14px 26px}
+
+.stage{background:var(--stage);color:var(--stage-ink);border-radius:18px;padding:26px 20px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.stage .label{font-family:var(--display);font-weight:500;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem;opacity:.8}
+.name{font-family:var(--display);font-weight:800;font-size:clamp(1.7rem,7vw,4rem);line-height:1.1;min-height:2.3em;display:flex;align-items:center;justify-content:center;overflow-wrap:anywhere;text-wrap:balance}
+.name.win{animation:pop .5s ease-out}
+@keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){.name.win{animation:none}}
+.stage-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.stage .ghost{background:transparent;color:var(--stage-ink);border-color:rgba(255,255,255,.4)}
+.status{min-height:1.4em;opacity:.85}
+:fullscreen .wrap{max-width:none}
+:fullscreen .setup{display:none}
+:fullscreen .stage{padding:6vh 4vw}
+:fullscreen .name{font-size:clamp(2.5rem,8vw,7rem)}
+
+.prizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+@media (max-width:720px){.prizes{grid-template-columns:1fr}}
+.prize{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.prize.current{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.prize .n{font-family:var(--display);font-weight:700;color:var(--muted);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+.prize input{font:inherit;font-weight:600;border:0;border-bottom:1px dashed var(--line);background:transparent;color:var(--ink);padding:2px 0;width:100%}
+.prize .winner{font-family:var(--display);font-weight:700;font-size:1.2rem;overflow-wrap:anywhere;min-height:1.5em}
+.prize .winner.empty{color:var(--muted);font-weight:500;font-family:var(--body);font-size:1rem}
+.prize .winner.done{color:var(--ok)}
+.prize .redo{align-self:flex-start;font-size:.9rem;padding:6px 10px}
+
+.setup{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.setup h2{font-family:var(--display);font-size:1.1rem;margin:0}
+.modes{display:flex;flex-wrap:wrap;gap:8px}
+.modes button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+textarea{font:inherit;width:100%;min-height:170px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink);resize:vertical}
+.range{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.range input{font:inherit;width:110px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.count{font-weight:600;font-variant-numeric:tabular-nums}
+.hint{color:var(--muted);font-size:.93rem;margin:0}
+.absent{color:var(--muted);font-size:.93rem;margin:0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Sorteio de encerramento</h1>
+      <p class="sub">XI Congresso Rondoniense de Cardiologia · SOCERON</p>
+    </div>
+    <button id="fs" type="button">Tela cheia</button>
+  </header>
+
+  <section class="stage" aria-live="polite">
+    <div class="label" id="stageLabel">1º sorteio</div>
+    <div class="name" id="name">Cole a lista de participantes abaixo</div>
+    <div class="status" id="status"></div>
+    <div class="stage-actions">
+      <button class="primary" id="draw" type="button" disabled>Sortear</button>
+      <button class="ghost" id="copy" type="button" hidden>Copiar resultado</button>
+    </div>
+  </section>
+
+  <section class="prizes" id="prizes"></section>
+  <p class="absent" id="absent" hidden></p>
+
+  <section class="setup">
+    <h2>Quem participa</h2>
+    <div class="modes">
+      <button type="button" id="modeNames" aria-pressed="true">Lista de nomes</button>
+      <button type="button" id="modeRange" aria-pressed="false">Número de inscrição</button>
+    </div>
+    <div id="namesBox">
+      <textarea id="list" placeholder="Cole aqui um nome por linha (por exemplo, a coluna de nomes exportada da plataforma de inscrições)">Dogmar S Gregorio
+Elis Sousa
+Benilton marques dos santos
+Suevelin Souza Queiroz
+Geisiane Maria Souza
+Marcos Rosa
+Letícia Nunes França da Silva
+Halyna Melo
+Larissa Gasparelo
+Daniel Mugrabi
+Elisângela Henrique Muniz de Oliveira Rocha
+Ana Carolina
+Thiago Souza Ramalho
+Débora Guedes
+Jhonathan Gouveia
+Leandro Lima Lúcio
+Gabriel de Oliveira Lisboa
+Adam Ribeiro
+Nicole Bach
+Guilherme Borges
+Amálli Oliveira Fontinele
+Caio Alves (Soares)
+Varliane Macedo Silva
+Vitória Mayra da Silva Souza
+Nicoly fany
+Giovanna De Jesus Almeida
+Luís Martins
+Adria Da Silva Santos
+RODOLFO AMORIM
+Jacirene Belém Gomes
+Rodrigo Gallina
+Marcelo Salame
+Isabela Pimentel Ferreira
+GEDERSON ROSSATO
+Raitany Almeida
+Sandriely Clarelis Nascimento da Silva
+Leisle Diniz
+Kemilly Gabriele Coelho Rocha
+Hagnes Chediak
+Isabelly Beleza
+Maria Eduarda Martins Peres
+Anne Maria Arcanjo Batista
+Yuri Soares
+Louyse Silva
+João Victor Fernandes Rojas
+Kauany Paula
+Maria Paula Almeida
+Maria Eduarda Gomes de Oliveira
+Elis Furtado
+Loise Araújo
+Thales Saimon
+Marília Claudino
+Rachel Amanda Sampaio Monteiro
+Maria Daiane Felizardo
+Cícero Pereira de Oliveira Júnior
+Abrahão Jacob Carvalho Cavalcante
+Letícia Fraga
+Fabrícia Gomes Miguel
+Matheus Neri Santiago dos Santos
+Kalliza Kary Rodrigues
+Luiz Benittez
+Grazi ferreira
+Eduardo junior de sousa moura
+Ana Paula Ferreira da Silva
+Matheus Felipe Nunes
+Alexandre Aoyama
+Mateus Gomes
+Isabella Calixto Ramos
+Beatriz Gazola Búrigo Mattos
+Gabriele de Oliveira Barbosa
+Carina Pego
+Bruno de Castro Coutinho
+Thandara Viana</textarea>
+    </div>
+    <div id="rangeBox" class="range" hidden>
+      <label for="from">De <input id="from" type="number" inputmode="numeric" min="0" value="1"></label>
+      <label for="to">até <input id="to" type="number" inputmode="numeric" min="0" value="373"></label>
+    </div>
+    <div class="row">
+      <span class="count" id="count">0 participantes</span>
+      <button type="button" id="reset">Reiniciar sorteio</button>
+    </div>
+    <p class="hint">Nomes repetidos contam uma vez só. Quem já ganhou sai da lista, então ninguém leva dois prêmios. Se o sorteado não estiver presente, use "Ausente, sortear outro".</p>
+  </section>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var KEY = 'sorteio-encerramento-crc2026-v3';
+  var state = {
+    mode: 'names',
+    prizes: ['Inscrição SBC 1','Inscrição SBC 2','Inscrição SBC 3','XII Rondoniense 2027 (1)','XII Rondoniense 2027 (2)'],
+    winners: [null,null,null,null,null],
+    excluded: [],     // ausentes
+    current: 0,
+    rolling: false
+  };
+
+  function load(){
+    try{
+      var s = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if(!s) return;
+      if(s.list) $('list').value = s.list;
+      if(s.from!=null) $('from').value = s.from;
+      if(s.to!=null) $('to').value = s.to;
+      if(s.mode) state.mode = s.mode;
+      if(Array.isArray(s.prizes) && s.prizes.length===5) state.prizes = s.prizes;
+      if(Array.isArray(s.winners) && s.winners.length===5) state.winners = s.winners;
+      if(Array.isArray(s.excluded)) state.excluded = s.excluded;
+    }catch(e){}
+  }
+  function save(){
+    try{
+      localStorage.setItem(KEY, JSON.stringify({
+        list:$('list').value, from:$('from').value, to:$('to').value, mode:state.mode,
+        prizes:state.prizes, winners:state.winners, excluded:state.excluded
+      }));
+    }catch(e){}
+  }
+
+  function norm(s){ return s.trim().replace(/\s+/g,' ').toLocaleLowerCase('pt-BR'); }
+
+  function entrants(){
+    if(state.mode==='range'){
+      var a = parseInt($('from').value,10), b = parseInt($('to').value,10);
+      if(isNaN(a)||isNaN(b)||b<a||b-a>100000) return [];
+      var out=[]; for(var i=a;i<=b;i++) out.push('Inscrição nº '+i);
+      return out;
+    }
+    var seen = {}, list=[];
+    $('list').value.split(/\r?\n/).forEach(function(l){
+      var t = l.trim().replace(/\s+/g,' ');
+      if(!t) return;
+      var k = norm(t);
+      if(seen[k]) return;
+      seen[k]=1; list.push(t);
+    });
+    return list;
+  }
+  function pool(){
+    var out = {};
+    state.winners.forEach(function(w){ if(w) out[norm(w)]=1; });
+    state.excluded.forEach(function(w){ out[norm(w)]=1; });
+    return entrants().filter(function(n){ return !out[norm(n)]; });
+  }
+
+  // inteiro uniforme em [0,n) com crypto, sem viés
+  function randInt(n){
+    var c = window.crypto || window.msCrypto;
+    if(!c || !c.getRandomValues) return Math.floor(Math.random()*n);
+    var max = Math.floor(4294967296 / n) * n, buf = new Uint32Array(1);
+    do { c.getRandomValues(buf); } while(buf[0] >= max);
+    return buf[0] % n;
+  }
+
+  function nextIndex(){
+    for(var i=0;i<state.winners.length;i++) if(!state.winners[i]) return i;
+    return -1;
+  }
+
+  function render(){
+    var total = entrants().length, p = pool().length;
+    $('count').textContent = total + (total===1?' participante':' participantes') +
+      (total!==p ? ' · ' + p + ' ainda concorrendo' : '');
+    state.current = nextIndex();
+    var done = state.current === -1;
+
+    var box = $('prizes'); box.innerHTML='';
+    state.prizes.forEach(function(name,i){
+      var d = document.createElement('div');
+      d.className = 'prize' + (i===state.current && !done ? ' current':'');
+      var n = document.createElement('div'); n.className='n'; n.textContent = (i+1)+'º prêmio';
+      var inp = document.createElement('input'); inp.id='prize'+i; inp.value=name;
+      inp.setAttribute('aria-label','Nome do '+(i+1)+'º prêmio');
+      inp.addEventListener('input', function(){ state.prizes[i]=inp.value; save(); });
+      var w = document.createElement('div');
+      w.className = 'winner ' + (state.winners[i] ? 'done':'empty');
+      w.textContent = state.winners[i] || 'Aguardando sorteio';
+      d.appendChild(n); d.appendChild(inp); d.appendChild(w);
+      if(state.winners[i]){
+        var r = document.createElement('button'); r.type='button'; r.className='redo';
+        r.textContent='Ausente, sortear outro';
+        r.disabled = state.rolling;
+        r.addEventListener('click', function(){
+          state.excluded.push(state.winners[i]); state.winners[i]=null; save(); render();
+          $('name').className='name'; $('name').textContent='Novo sorteio do '+(i+1)+'º prêmio';
+          $('status').textContent='';
+        });
+        d.appendChild(r);
+      }
+      box.appendChild(d);
+    });
+
+    var ab = $('absent');
+    if(state.excluded.length){ ab.hidden=false; ab.textContent='Ausentes (fora do sorteio): '+state.excluded.join('; '); }
+    else ab.hidden=true;
+
+    $('stageLabel').textContent = done ? 'Sorteio concluído' : (state.current+1)+'º sorteio · '+(state.prizes[state.current]||'');
+    $('draw').disabled = state.rolling || done || p===0;
+    $('draw').textContent = done ? 'Concluído' : 'Sortear '+(state.current+1)+'º prêmio';
+    $('copy').hidden = !state.winners.some(Boolean);
+    if(!state.rolling && !state.winners.some(Boolean) && !state.excluded.length){
+      $('name').className='name';
+      $('name').textContent = total ? 'Pronto para sortear' : (state.mode==='range' ? 'Informe o intervalo de inscrições abaixo' : 'Cole a lista de participantes abaixo');
+    }
+    if(!state.rolling && done){
+      $('name').className='name'; $('name').textContent='Parabéns aos 5 ganhadores!';
+      $('status').textContent='';
+    }
+  }
+
+  function draw(){
+    var p = pool(), idx = state.current;
+    if(state.rolling || idx<0 || !p.length) return;
+    var winner = p[randInt(p.length)];   // decidido antes da animação
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var el = $('name');
+    state.rolling = true; render();
+    el.className='name'; $('status').textContent='Sorteando entre '+p.length+' participantes…';
+    function finish(){
+      state.winners[idx]=winner; state.rolling=false; save(); render();
+      el.textContent = winner; el.className='name win';
+      $('stageLabel').textContent = 'Ganhador(a) · '+(state.prizes[idx]||'');
+      $('status').textContent = nextIndex()===-1 ? 'Sorteio concluído.' : '';
+    }
+    if(reduce || p.length===1){ finish(); return; }
+    var t0 = Date.now(), dur = 3200;
+    (function tick(){
+      var e = Date.now()-t0;
+      if(e>=dur){ finish(); return; }
+      el.textContent = p[randInt(p.length)];
+      setTimeout(tick, 60 + 260*Math.pow(e/dur,3));
+    })();
+  }
+
+  function setMode(m){
+    state.mode = m;
+    $('modeNames').setAttribute('aria-pressed', m==='names');
+    $('modeRange').setAttribute('aria-pressed', m==='range');
+    $('namesBox').hidden = m!=='names';
+    $('rangeBox').hidden = m!=='range';
+  }
+
+  $('draw').addEventListener('click', draw);
+  $('modeNames').addEventListener('click', function(){ setMode('names'); save(); render(); });
+  $('modeRange').addEventListener('click', function(){ setMode('range'); save(); render(); });
+  ['list','from','to'].forEach(function(id){ $(id).addEventListener('input', function(){ save(); render(); }); });
+
+  var armed = false;
+  $('reset').addEventListener('click', function(){
+    var b = $('reset');
+    if(!armed){ armed=true; b.textContent='Confirmar: apagar ganhadores'; setTimeout(function(){ armed=false; b.textContent='Reiniciar sorteio'; }, 4000); return; }
+    armed=false; b.textContent='Reiniciar sorteio';
+    state.winners=[null,null,null,null,null]; state.excluded=[]; $('status').textContent=''; save(); render();
+  });
+
+  $('copy').addEventListener('click', function(){
+    var lines = ['Sorteio de encerramento — XI Congresso Rondoniense de Cardiologia (SOCERON)',
+                 new Date().toLocaleString('pt-BR')];
+    state.winners.forEach(function(w,i){ if(w) lines.push((i+1)+'. '+(state.prizes[i]||'Prêmio')+': '+w); });
+    lines.push('Participantes no sorteio: '+entrants().length);
+    var b = $('copy');
+    function ok(){ b.textContent='Copiado'; setTimeout(function(){ b.textContent='Copiar resultado'; },1800); }
+    function fail(){ b.textContent='Não foi possível copiar'; setTimeout(function(){ b.textContent='Copiar resultado'; },2200); }
+    try{ navigator.clipboard.writeText(lines.join('\n')).then(ok, fail); }catch(e){ fail(); }
+  });
+
+  $('fs').addEventListener('click', function(){
+    try{
+      if(document.fullscreenElement){ document.exitFullscreen(); }
+      else {
+        var r = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+        if(r && r.catch) r.catch(function(){});
+      }
+    }catch(e){}
+  });
+  document.addEventListener('fullscreenchange', function(){
+    $('fs').textContent = document.fullscreenElement ? 'Sair da tela cheia' : 'Tela cheia';
+  });
+
+  load(); setMode(state.mode); render();
+  var first = state.winners.filter(Boolean);
+  if(first.length && nextIndex()!==-1){ $('name').textContent = first[first.length-1]; }
+})();
+</script>
+</body>
+</html>
