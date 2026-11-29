@@ -150,7 +150,7 @@ var DAYS=[
   ["10:50","Insuficiência mitral: primária ou secundária, e por que isso muda todo o tratamento","Dra. Wendy Sierraalta Navarro (SP)"],
   ["11:00","Reparo mitral sem cirurgia: quem é o paciente ideal e o que esperar do resultado","Dr. Daniel Ferreira Mugrabi (RO)"],
   ["11:10","A válvula tricúspide que ninguém trata: quando é hora de intervir","Dr. Ricardo Wang (MG)"]],
-  mod:"Dra. Gislaine Michel Marin Mugrabi (RO)",deb:"Dr. Carlos Eduardo Faria Silva (RO), Dra. Taís Neves Noujaim Miotto (RO), Dra. Halyna Melo (AC)"},
+  mod:"Dra. Gislaine Michel Marin Mugrabi (RO)",deb:"Dr. Marcus Vinicius Nunes Batista (RO), Dra. Halyna Melo (AC)"},
  {r:"MP1",s:"10:50",e:"11:30",t:"Choque cardiogênico na prática: do caso real ao suporte hemodinâmico",talks:[
   ["10:50","Apresentação do caso","Dra. Suzana Costa Borche (RO)"],
   ["11:00","Melhores práticas no choque cardiogênico","Dra. Themis Borche da Silva (RO)"],
